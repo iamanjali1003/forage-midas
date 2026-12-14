@@ -40,7 +40,9 @@ API. The five tasks, one commit each, are the work in this repository:
         v
   TransactionService           @Transactional
         1. load sender and recipient            ──> H2 (UserRepository)
-        2. reject if either is missing, or the sender can't cover the amount
+        2. reject if the amount isn't positive, the sender is paying
+           themselves, either user is missing, or the sender can't
+           cover the amount
         3. ask for an incentive                 ──> Incentive API, POST :8080/incentive
         4. sender loses the amount; recipient gains the amount plus the incentive
         5. save both users and a TransactionRecord

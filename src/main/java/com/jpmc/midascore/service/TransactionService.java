@@ -29,7 +29,7 @@ public class TransactionService {
         UserRecord sender = userRepository.findById(transaction.getSenderId());
         UserRecord recipient = userRepository.findById(transaction.getRecipientId());
 
-        if (!isValid(sender, recipient, transaction.getAmount())) {
+        if (!isValid(sender, recipient, transaction)) {
             logger.info("Invalid transaction: {}", transaction);
             return false;
         }
@@ -51,7 +51,14 @@ public class TransactionService {
         return true;
     }
 
-    private boolean isValid(UserRecord sender, UserRecord recipient, float amount) {
+    private boolean isValid(UserRecord sender, UserRecord recipient, Transaction transaction) {
+        float amount = transaction.getAmount();
+        if (amount <= 0) {
+            return false;
+        }
+        if (transaction.getSenderId() == transaction.getRecipientId()) {
+            return false;
+        }
         if (sender == null) {
             return false;
         }
