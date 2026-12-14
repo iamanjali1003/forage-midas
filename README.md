@@ -75,6 +75,10 @@ java -jar services/transaction-incentive-api.jar   # port 8080
 ./mvnw spring-boot:run                             # port 33400
 ```
 
+The incentive API address is `midas.incentive.url` in `application.yml`
+(default `http://localhost:8080/incentive`). To point at another one, set the
+`MIDAS_INCENTIVE_URL` environment variable.
+
 ## Project structure
 
 ```
