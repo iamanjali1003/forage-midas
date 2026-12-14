@@ -49,7 +49,7 @@ public class KafkaConfig {
 
         JsonDeserializer<Transaction> deserializer = new JsonDeserializer<>(Transaction.class);
         deserializer.setRemoveTypeHeaders(false);
-        deserializer.addTrustedPackages("*");
+        deserializer.addTrustedPackages(Transaction.class.getPackageName());
         deserializer.setUseTypeMapperForKey(true);
 
         return new DefaultKafkaConsumerFactory<>(props, new StringDeserializer(), deserializer);
