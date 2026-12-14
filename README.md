@@ -23,7 +23,7 @@ API. The five tasks, one commit each, are the work in this repository:
 | Area | Choice |
 | --- | --- |
 | Language | Java 17 |
-| Framework | Spring Boot 3.2 |
+| Framework | Spring Boot 3.5 |
 | Messaging | Apache Kafka (embedded broker in tests) |
 | Persistence | Spring Data JPA, H2 in-memory database |
 | HTTP | Spring Web, `RestTemplate` |
