@@ -63,9 +63,28 @@ goes through with an incentive of zero.
 Needs JDK 17. The Maven wrapper downloads everything else.
 
 ```bash
-./mvnw test                          # all five task suites, with an embedded Kafka broker
-./mvnw test -Dtest=TaskFiveTests     # one task
+./mvnw test -Dtest='!Task*Tests'     # the unit tests; no Kafka or incentive API needed
+./mvnw test -Dtest=TaskOneTests      # one Forage task verifier
 ```
+
+The `Task*Tests` classes are Forage's task verifiers, not an automated test
+suite. Each one prints an answer to submit or waits for you to inspect the app
+in a debugger, and three of them loop forever until stopped. Run them one at a
+time with `-Dtest=TaskXTests`. A plain `./mvnw test` starts all of them and
+never finishes.
+
+| Verifier | Needs | Ends on its own | What to do |
+| --- | --- | --- | --- |
+| `TaskOneTests` | nothing | yes | submit the printed output block |
+| `TaskTwoTests` | port 9092 free (it starts an embedded Kafka broker) | no | watch transactions arrive at a breakpoint in `TransactionListener`, then stop it |
+| `TaskThreeTests` | port 9092 free | no | read waldorf's balance in the debugger, then stop it |
+| `TaskFourTests` | port 9092 free, incentive API running on port 8080 | no | read wilbur's balance in the debugger, then stop it |
+| `TaskFiveTests` | ports 9092 and 33400 free, incentive API running on port 8080 | yes | submit the 13 balances it prints |
+
+Start the incentive API with `java -jar services/transaction-incentive-api.jar`
+in another terminal. Task 3 came before incentives, so leave the API stopped
+for it; with the API running, every balance also includes incentives. Stop a
+looping verifier with Ctrl+C.
 
 To run the service on its own, start a Kafka broker on `localhost:9092` and the
 incentive API, then the app:
